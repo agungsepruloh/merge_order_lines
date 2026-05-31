@@ -1,12 +1,13 @@
-from odoo.tests import common
+from odoo.tests import common, tagged
 
 
+@tagged('post_install', '-at_install')
 class TestPurchaseOrder(common.TransactionCase):
     def setUp(self):
         super(TestPurchaseOrder, self).setUp()
         self.PurchaseOrder = self.env['purchase.order']
-        self.customer = self.env.ref('base.res_partner_1')
-        self.product = self.env.ref('product.product_product_25')
+        self.customer = self.env['res.partner'].create({'name': 'Test Vendor'})
+        self.product = self.env['product.product'].create({'name': 'Test Product'})
 
     def test_inactive_merge_duplicate_product_lines(self):
         self.env['ir.config_parameter'].sudo().set_param('merge_po_line.auto_merge_po_line', False)
