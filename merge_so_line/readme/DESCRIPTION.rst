@@ -1,18 +1,15 @@
-This module will help you to merge duplicate sale order lines with same product.
+Merge Sale Order Items automatically combines duplicate sale order lines that use the same product.
 
 Features
-^^^^^^^^
+~~~~~~~~
 
-**1. Merge duplicate sale order lines with same product ✅**
-
-**2. Support for Create and Edit sale order ✅**
-
-**3. Compatible with Community and Enterprise Edition ✅**
-
-**4. No special configuration required, install it, use it. ✅**
+* Merge duplicate sale order lines with the same product.
+* Sum product quantities into one remaining order line.
+* Support automatic merging during sale order creation and updates.
+* Add a Sales settings option to enable or disable automatic merging.
 
 Screenshots
-^^^^^^^^^^^
+~~~~~~~~~~~
 
 .. image:: static/description/video.gif
    :width: 100%

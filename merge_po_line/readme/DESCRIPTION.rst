@@ -1,18 +1,15 @@
-This module will help you to merge duplicate purchase order lines with same product.
+Merge Purchase Order Items automatically combines duplicate purchase order lines that use the same product.
 
 Features
-^^^^^^^^
+~~~~~~~~
 
-**1. Merge duplicate purchase order lines with same product ✅**
-
-**2. Support for Create and Edit purchase order ✅**
-
-**3. Compatible with Community and Enterprise Edition ✅**
-
-**4. No special configuration required, install it, use it. ✅**
+* Merge duplicate purchase order lines with the same product.
+* Sum product quantities into one remaining order line.
+* Support automatic merging during purchase order creation and updates.
+* Add a Purchase settings option to enable or disable automatic merging.
 
 Screenshots
-^^^^^^^^^^^
+~~~~~~~~~~~
 
 .. image:: static/description/video.gif
    :width: 100%
