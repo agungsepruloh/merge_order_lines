@@ -35,7 +35,7 @@ Features
 Screenshots
 ~~~~~~~~~~~
 
-.. image:: https://raw.githubusercontent.com/agungsepruloh/merge_order_lines/19.0/merge_so_line/static/description/video.gif
+.. image:: static/description/video.gif
    :width: 100%
    :alt: Merge duplicate sale order lines with same product
 
