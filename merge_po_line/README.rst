@@ -35,7 +35,7 @@ Features
 Screenshots
 ~~~~~~~~~~~
 
-.. image:: https://raw.githubusercontent.com/agungsepruloh/merge_order_lines/18.0/merge_po_line/static/description/video.gif
+.. image:: static/description/video.gif
    :width: 100%
    :alt: Merge duplicate purchase order lines with same product
 
