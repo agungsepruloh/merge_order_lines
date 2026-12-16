@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Feature disabled: duplicate product lines stay untouched -->
+        <record id="demo_so_duplicate_lines_off" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="partner_invoice_id" ref="base.res_partner_2"/>
+            <field name="partner_shipping_id" ref="base.res_partner_2"/>
+            <field name="user_id" ref="base.user_demo"/>
+            <field name="order_line" eval="[
+                (0, 0, {
+                    'product_id': ref('product.product_product_25'),
+                    'product_uom_qty': 1.0,
+                    'price_unit': 295.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_product_25'),
+                    'product_uom_qty': 2.0,
+                    'price_unit': 295.0})
+            ]"/>
+        </record>
+
+        <!-- Single line: nothing to merge -->
+        <record id="demo_so_single_line" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="partner_invoice_id" ref="base.res_partner_4"/>
+            <field name="partner_shipping_id" ref="base.res_partner_4"/>
+            <field name="user_id" ref="base.user_demo"/>
+            <field name="order_line" eval="[
+                (0, 0, {
+                    'product_id': ref('product.product_product_3'),
+                    'product_uom_qty': 1.0,
+                    'price_unit': 450.0})
+            ]"/>
+        </record>
+
+        <!-- Duplicate lines created while disabled, merged later through write -->
+        <record id="demo_so_merge_on_write" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_2"/>
+            <field name="partner_invoice_id" ref="base.res_partner_2"/>
+            <field name="partner_shipping_id" ref="base.res_partner_2"/>
+            <field name="user_id" ref="base.user_demo"/>
+            <field name="order_line" eval="[
+                (0, 0, {
+                    'product_id': ref('product.product_product_3'),
+                    'product_uom_qty': 2.0,
+                    'price_unit': 450.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_product_3'),
+                    'product_uom_qty': 3.0,
+                    'price_unit': 450.0})
+            ]"/>
+        </record>
+
+        <!-- Enable automatic merge for the remaining demo records -->
+        <function model="ir.config_parameter" name="set_param" eval="('merge_so_line.auto_merge_so_line', True)"/>
+
+        <!-- Create path: duplicate lines merged at creation, other product untouched -->
+        <record id="demo_so_merged_on_create" model="sale.order">
+            <field name="partner_id" ref="base.res_partner_4"/>
+            <field name="partner_invoice_id" ref="base.res_partner_4"/>
+            <field name="partner_shipping_id" ref="base.res_partner_4"/>
+            <field name="user_id" ref="base.user_demo"/>
+            <field name="order_line" eval="[
+                (0, 0, {
+                    'product_id': ref('product.product_delivery_01'),
+                    'product_uom_qty': 2.0,
+                    'price_unit': 65.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_delivery_01'),
+                    'product_uom_qty': 3.0,
+                    'price_unit': 65.0}),
+                (0, 0, {
+                    'product_id': ref('product.product_product_25'),
+                    'product_uom_qty': 1.0,
+                    'price_unit': 295.0})
+            ]"/>
+        </record>
+
+        <!-- Write path: updating the order triggers the merge of its duplicates -->
+        <record id="demo_so_merge_on_write" model="sale.order">
+            <field name="note">Updated after enabling automatic merge of duplicate lines.</field>
+        </record>
+    </data>
+</odoo>
